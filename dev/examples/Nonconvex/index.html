@@ -89,7 +89,7 @@ plt_range = plot(collect(range_mul_factor) * 100 / max_load, p_curve,
     color=:black,
     width=2.0
 );
-plt_comp = deepcopy(plt_range);</code></pre><img src="445a121e.svg" alt="Example block output"/><h3 id="Nonconvex-API"><a class="docs-heading-anchor" href="#Nonconvex-API">Nonconvex API</a><a id="Nonconvex-API-1"></a><a class="docs-heading-anchor-permalink" href="#Nonconvex-API" title="Permalink"></a></h3><pre><code class="language-julia hljs"># Nonconvex needs a minimization objective function that only receives the decision vector.
+plt_comp = deepcopy(plt_range);</code></pre><img src="3e8ab606.svg" alt="Example block output"/><h3 id="Nonconvex-API"><a class="docs-heading-anchor" href="#Nonconvex-API">Nonconvex API</a><a id="Nonconvex-API-1"></a><a class="docs-heading-anchor-permalink" href="#Nonconvex-API" title="Permalink"></a></h3><pre><code class="language-julia hljs"># Nonconvex needs a minimization objective function that only receives the decision vector.
 function profit_function(total_volume)
     return - profit_for_bid!(market, offer_weights .* first(total_volume))
 end
@@ -156,7 +156,7 @@ plot(range(-100,100, num_points), p_curves,
     left_margin=10mm,
     bottom_margin=10mm,
     size=(900, 600)
-)</code></pre><img src="004ea134.svg" alt="Example block output"/><h4 id="Individual-bids"><a class="docs-heading-anchor" href="#Individual-bids">Individual bids</a><a id="Individual-bids-1"></a><a class="docs-heading-anchor-permalink" href="#Individual-bids" title="Permalink"></a></h4><pre><code class="language-julia hljs">min_total_volume = 0.0
+)</code></pre><img src="7d48eaf9.svg" alt="Example block output"/><h4 id="Individual-bids"><a class="docs-heading-anchor" href="#Individual-bids">Individual bids</a><a id="Individual-bids-1"></a><a class="docs-heading-anchor-permalink" href="#Individual-bids" title="Permalink"></a></h4><pre><code class="language-julia hljs">min_total_volume = 0.0
 max_total_volume = 155.0
 range_mul_factor = min_total_volume:1.0:max_total_volume
 
@@ -180,7 +180,7 @@ for i = 1:num_strategic_buses
     plot!(plt_comp_individual, collect(range_mul_factor) * 100 / max_load, p_curve_individual, label=&quot;Node $i&quot;)
 end
 
-plot(plt_comp_individual)</code></pre><img src="852efa65.svg" alt="Example block output"/><h4 id="Unconstrained-bids"><a class="docs-heading-anchor" href="#Unconstrained-bids">Unconstrained bids</a><a id="Unconstrained-bids-1"></a><a class="docs-heading-anchor-permalink" href="#Unconstrained-bids" title="Permalink"></a></h4><pre><code class="language-julia hljs"># Max Number of Iterations for the solution method (proxy to a time limit at bidding time).
+plot(plt_comp_individual)</code></pre><img src="73dac82b.svg" alt="Example block output"/><h4 id="Unconstrained-bids"><a class="docs-heading-anchor" href="#Unconstrained-bids">Unconstrained bids</a><a id="Unconstrained-bids-1"></a><a class="docs-heading-anchor-permalink" href="#Unconstrained-bids" title="Permalink"></a></h4><pre><code class="language-julia hljs"># Max Number of Iterations for the solution method (proxy to a time limit at bidding time).
 # ps.: Currently, no option for limiting fcalls.
 maxiter = 60
 
@@ -240,7 +240,7 @@ plot!(plt_surrogate, collect(range_mul_factor_multi_node) * 100 / max_load, p_cu
 scatter!(plt_surrogate, storage_profit_function.visited_volumes[1:storage_profit_function.fcalls] * 100 / max_load,
     storage_profit_function.visited_objective[1:storage_profit_function.fcalls]; label=&quot;Visited&quot;,
     color=&quot;orange&quot;
-)</code></pre><img src="8b9c62ca.svg" alt="Example block output"/><pre><code class="language-julia hljs">storage_profit_function.visited_times = storage_profit_function.visited_times ./ opf_time
+)</code></pre><img src="73f7e37d.svg" alt="Example block output"/><pre><code class="language-julia hljs">storage_profit_function.visited_times = storage_profit_function.visited_times ./ opf_time
 
 plot(storage_profit_function.visited_times[1:storage_profit_function.fcalls],
 (maximum_pq_curve .- accumulate(max, storage_profit_function.visited_objective[1:storage_profit_function.fcalls])) ./ maximum_pq_curve,
@@ -248,7 +248,7 @@ plot(storage_profit_function.visited_times[1:storage_profit_function.fcalls],
     ylabel=&quot;Optimality Gap (%)&quot;,
     ylim=(0.0,1.0),
     legend=false
-)</code></pre><img src="aa026a04.svg" alt="Example block output"/><h3 id="BayesOpt-(0-Order)"><a class="docs-heading-anchor" href="#BayesOpt-(0-Order)">BayesOpt (0-Order)</a><a id="BayesOpt-(0-Order)-1"></a><a class="docs-heading-anchor-permalink" href="#BayesOpt-(0-Order)" title="Permalink"></a></h3><pre><code class="language-julia hljs"># Max Number of Iterations for the solution method (proxy to a time limit at bidding time).
+)</code></pre><img src="9ee16f84.svg" alt="Example block output"/><h3 id="BayesOpt-(0-Order)"><a class="docs-heading-anchor" href="#BayesOpt-(0-Order)">BayesOpt (0-Order)</a><a id="BayesOpt-(0-Order)-1"></a><a class="docs-heading-anchor-permalink" href="#BayesOpt-(0-Order)" title="Permalink"></a></h3><pre><code class="language-julia hljs"># Max Number of Iterations for the solution method (proxy to a time limit at bidding time).
 # ps.: Currently, no option for limiting fcalls.
 maxiter = 10
 
@@ -300,13 +300,13 @@ plot!(plt_surrogate, range_mul_factor * 100 / max_load, med_surrugate,
 );
 scatter!(plt_surrogate, storage_profit_function.visited_volumes[1:storage_profit_function.fcalls] * 100 / max_load,
     storage_profit_function.visited_objective[1:storage_profit_function.fcalls]; label=&quot;Visited&quot;
-)</code></pre><img src="2be8a15e.svg" alt="Example block output"/><pre><code class="language-julia hljs">plot(storage_profit_function.visited_times[1:storage_profit_function.fcalls],
+)</code></pre><img src="db5817d9.svg" alt="Example block output"/><pre><code class="language-julia hljs">plot(storage_profit_function.visited_times[1:storage_profit_function.fcalls],
 (maximum_pq_curve .- accumulate(max, storage_profit_function.visited_objective[1:storage_profit_function.fcalls])) ./ maximum_pq_curve,
     xlabel=&quot;Time (x OPF)&quot;,
     ylabel=&quot;Optimality Gap (%)&quot;,
     ylim=(0.0,1.0),
     legend=false
-)</code></pre><img src="c493bb94.svg" alt="Example block output"/><h3 id="NLopt-BOBYQA-(0-Order)"><a class="docs-heading-anchor" href="#NLopt-BOBYQA-(0-Order)">NLopt - BOBYQA (0-Order)</a><a id="NLopt-BOBYQA-(0-Order)-1"></a><a class="docs-heading-anchor-permalink" href="#NLopt-BOBYQA-(0-Order)" title="Permalink"></a></h3><pre><code class="language-julia hljs">using NonconvexNLopt
+)</code></pre><img src="5c2bd5d5.svg" alt="Example block output"/><h3 id="NLopt-BOBYQA-(0-Order)"><a class="docs-heading-anchor" href="#NLopt-BOBYQA-(0-Order)">NLopt - BOBYQA (0-Order)</a><a id="NLopt-BOBYQA-(0-Order)-1"></a><a class="docs-heading-anchor-permalink" href="#NLopt-BOBYQA-(0-Order)" title="Permalink"></a></h3><pre><code class="language-julia hljs">using NonconvexNLopt
 
 maxeval = 50
 storage_profit_function = StorageCallbackProfit(maxeval * 10, time())
@@ -348,7 +348,7 @@ plot(storage_profit_function.visited_times[1:storage_profit_function.fcalls],
     ylim=(0.0,1.0),
     legend=false,
     title=&quot;BOBYQA&quot;
-)</code></pre><img src="c81603ce.svg" alt="Example block output"/><h3 id="NonconvexMultistart-CLHSampler-(0-Order)"><a class="docs-heading-anchor" href="#NonconvexMultistart-CLHSampler-(0-Order)">NonconvexMultistart - CLHSampler (0-Order)</a><a id="NonconvexMultistart-CLHSampler-(0-Order)-1"></a><a class="docs-heading-anchor-permalink" href="#NonconvexMultistart-CLHSampler-(0-Order)" title="Permalink"></a></h3><pre><code class="language-julia hljs">using NonconvexMultistart
+)</code></pre><img src="7cd9a6bc.svg" alt="Example block output"/><h3 id="NonconvexMultistart-CLHSampler-(0-Order)"><a class="docs-heading-anchor" href="#NonconvexMultistart-CLHSampler-(0-Order)">NonconvexMultistart - CLHSampler (0-Order)</a><a id="NonconvexMultistart-CLHSampler-(0-Order)-1"></a><a class="docs-heading-anchor-permalink" href="#NonconvexMultistart-CLHSampler-(0-Order)" title="Permalink"></a></h3><pre><code class="language-julia hljs">using NonconvexMultistart
 
 maxiter = 10
 storage_profit_function = StorageCallbackProfit(maxiter * 10, time())
@@ -391,9 +391,9 @@ plot(storage_profit_function.visited_times[1:storage_profit_function.fcalls],
     ylabel=&quot;Optimality Gap (%)&quot;,
     ylim=(0.0,1.0),
     legend=false
-)</code></pre><img src="c08a0f8e.svg" alt="Example block output"/><h3 id="Profit-Comparison-NLP-0-Order-Strategies"><a class="docs-heading-anchor" href="#Profit-Comparison-NLP-0-Order-Strategies">Profit Comparison NLP 0-Order Strategies</a><a id="Profit-Comparison-NLP-0-Order-Strategies-1"></a><a class="docs-heading-anchor-permalink" href="#Profit-Comparison-NLP-0-Order-Strategies" title="Permalink"></a></h3><pre><code class="language-julia hljs">plot(plt_comp, margin=5Plots.mm,
+)</code></pre><img src="a5a87ae6.svg" alt="Example block output"/><h3 id="Profit-Comparison-NLP-0-Order-Strategies"><a class="docs-heading-anchor" href="#Profit-Comparison-NLP-0-Order-Strategies">Profit Comparison NLP 0-Order Strategies</a><a id="Profit-Comparison-NLP-0-Order-Strategies-1"></a><a class="docs-heading-anchor-permalink" href="#Profit-Comparison-NLP-0-Order-Strategies" title="Permalink"></a></h3><pre><code class="language-julia hljs">plot(plt_comp, margin=5Plots.mm,
     title=&quot;Profit Comparison NLP Strategies&quot;,
-)</code></pre><img src="035d33c3.svg" alt="Example block output"/><h3 id="NLopt-CCSAQ-(1-Order)"><a class="docs-heading-anchor" href="#NLopt-CCSAQ-(1-Order)">NLopt - CCSAQ (1-Order)</a><a id="NLopt-CCSAQ-(1-Order)-1"></a><a class="docs-heading-anchor-permalink" href="#NLopt-CCSAQ-(1-Order)" title="Permalink"></a></h3><pre><code class="language-julia hljs">using NonconvexNLopt
+)</code></pre><img src="584af0b2.svg" alt="Example block output"/><h3 id="NLopt-CCSAQ-(1-Order)"><a class="docs-heading-anchor" href="#NLopt-CCSAQ-(1-Order)">NLopt - CCSAQ (1-Order)</a><a id="NLopt-CCSAQ-(1-Order)-1"></a><a class="docs-heading-anchor-permalink" href="#NLopt-CCSAQ-(1-Order)" title="Permalink"></a></h3><pre><code class="language-julia hljs">using NonconvexNLopt
 
 maxeval = 50
 storage_profit_function = StorageCallbackProfit(maxeval * 10, time())
@@ -434,4 +434,4 @@ plot(storage_profit_function.visited_times[1:storage_profit_function.fcalls],
     ylim=(0.0,1.0),
     legend=false,
     title=&quot;LD_CCSAQ&quot;
-)</code></pre><img src="e2f3a292.svg" alt="Example block output"/></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../../">« Home</a><a class="docs-footer-nextpage" href="../Optim/">Optim.jl »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Monday 30 November 2026 11:20">Monday 30 November 2026</span>. Using Julia version 1.13.4.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
+)</code></pre><img src="ae17f534.svg" alt="Example block output"/></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../../">« Home</a><a class="docs-footer-nextpage" href="../Optim/">Optim.jl »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Tuesday 1 December 2026 18:52">Tuesday 1 December 2026</span>. Using Julia version 1.13.4.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>

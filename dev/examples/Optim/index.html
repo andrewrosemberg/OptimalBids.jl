@@ -71,7 +71,7 @@ plt_range = plot(collect(range_mul_factor), p_curve,
     left_margin=10mm,
     bottom_margin=10mm,
 );
-plt_comp = deepcopy(plt_range);</code></pre><img src="5ffe3aeb.svg" alt="Example block output"/><h3 id="Profit-Function"><a class="docs-heading-anchor" href="#Profit-Function">Profit Function</a><a id="Profit-Function-1"></a><a class="docs-heading-anchor-permalink" href="#Profit-Function" title="Permalink"></a></h3><pre><code class="language-julia hljs"># Optim needs a minimization objective function that only receives the decision vector.
+plt_comp = deepcopy(plt_range);</code></pre><img src="a47df320.svg" alt="Example block output"/><h3 id="Profit-Function"><a class="docs-heading-anchor" href="#Profit-Function">Profit Function</a><a id="Profit-Function-1"></a><a class="docs-heading-anchor-permalink" href="#Profit-Function" title="Permalink"></a></h3><pre><code class="language-julia hljs"># Optim needs a minimization objective function that only receives the decision vector.
 function profit_function(total_volume)
     global fcalls += 1
     return - profit_for_bid!(market, offer_weights .* total_volume[1])
@@ -102,7 +102,7 @@ best_profit = -results.minimum
 
 scatter!(plt_comp, [best_solution], [best_profit],
     label=&quot;NelderMead - OPF Calls:$(fcalls)&quot;,
-)</code></pre><img src="a7df6a29.svg" alt="Example block output"/><h3 id="LBFGS-(1-Order)"><a class="docs-heading-anchor" href="#LBFGS-(1-Order)">LBFGS (1-Order)</a><a id="LBFGS-(1-Order)-1"></a><a class="docs-heading-anchor-permalink" href="#LBFGS-(1-Order)" title="Permalink"></a></h3><pre><code class="language-julia hljs"># Profit and gradient
+)</code></pre><img src="f445c573.svg" alt="Example block output"/><h3 id="LBFGS-(1-Order)"><a class="docs-heading-anchor" href="#LBFGS-(1-Order)">LBFGS (1-Order)</a><a id="LBFGS-(1-Order)-1"></a><a class="docs-heading-anchor-permalink" href="#LBFGS-(1-Order)" title="Permalink"></a></h3><pre><code class="language-julia hljs"># Profit and gradient
 using LinearAlgebra
 using Optim.NLSolversBase: only_fg! # objective + gradient in one call
 
@@ -128,7 +128,7 @@ best_profit = -results.minimum
 
 scatter!(plt_comp, [best_solution], [best_profit],
     label=&quot;LBFGS - OPF Calls:$(fcalls)&quot;,
-)</code></pre><img src="c3957c24.svg" alt="Example block output"/><h3 id="Brent-(0-Order)"><a class="docs-heading-anchor" href="#Brent-(0-Order)">Brent (0-Order)</a><a id="Brent-(0-Order)-1"></a><a class="docs-heading-anchor-permalink" href="#Brent-(0-Order)" title="Permalink"></a></h3><pre><code class="language-julia hljs"># Max Number of Iterations for the solution method (proxy to a time limit at bidding time).
+)</code></pre><img src="de02c201.svg" alt="Example block output"/><h3 id="Brent-(0-Order)"><a class="docs-heading-anchor" href="#Brent-(0-Order)">Brent (0-Order)</a><a id="Brent-(0-Order)-1"></a><a class="docs-heading-anchor-permalink" href="#Brent-(0-Order)" title="Permalink"></a></h3><pre><code class="language-julia hljs"># Max Number of Iterations for the solution method (proxy to a time limit at bidding time).
 maxiter = 10
 global fcalls = 0
 
@@ -143,4 +143,4 @@ best_profit = -results.minimum
 
 scatter!(plt_comp, [best_solution], [best_profit],
     label=&quot;Brent - OPF Calls:$(fcalls)&quot;,
-)</code></pre><img src="c14ffc0b.svg" alt="Example block output"/></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../Nonconvex/">« Nonconvex.jl</a><a class="docs-footer-nextpage" href="../GaussianProcesses/">AbstractGPs.jl »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Monday 30 November 2026 11:20">Monday 30 November 2026</span>. Using Julia version 1.13.4.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
+)</code></pre><img src="b0d85765.svg" alt="Example block output"/></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../Nonconvex/">« Nonconvex.jl</a><a class="docs-footer-nextpage" href="../GaussianProcesses/">AbstractGPs.jl »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Tuesday 1 December 2026 18:51">Tuesday 1 December 2026</span>. Using Julia version 1.13.4.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
