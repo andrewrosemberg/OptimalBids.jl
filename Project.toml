@@ -10,12 +10,12 @@ PowerModels = "c36e90e8-916a-50a6-bd94-075b64ef4655"
 Reexport = "189a3867-3050-52da-a836-e630ba90ab69"
 
 [compat]
-ChainRulesCore = "~1.25"
+ChainRulesCore = "~1.25, ~1.26"
 JuMP = "~1"
 PowerModels = "~0.19, 0.21"
 Reexport = "~1.2"
 julia = "^1.6"
-NonconvexBayesian = "^v0.1.5"
+NonconvexBayesian = "^v0.1.5, 0.2"
 
 [extras]
 ChainRulesTestUtils = "cdddcdb0-9152-4a09-a978-84456f9df70a"
