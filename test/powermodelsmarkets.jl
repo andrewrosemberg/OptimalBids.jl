@@ -140,7 +140,7 @@
             @test r.minimizer[1] >= min_total_volume && r.minimizer[1] <= max_total_volume
             # Assumption that the range evaluation found something at most 1.5x lower than the true maximum
             @test -r.minimum >= 0.0 && -r.minimum <= best_profit * 1.5
-            @test r.niters <= maxiter
+            @test (hasproperty(r, :iter) ? r.iter : r.niters) <= maxiter
         end
     end
 end
