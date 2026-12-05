@@ -130,8 +130,10 @@
             # add_ineq_constraint!(model, x -> -10.0) # Errors when no inequality is added! 
 
             alg = BayesOptAlg(IpoptAlg())
+            # Evaluate the market through the surrogate, as in the Bayesian example.
             options = BayesOptOptions(;
-                sub_options=IpoptOptions(), maxiter=maxiter, ftol=1e-4, ctol=1e-5
+                sub_options=IpoptOptions(), maxiter=maxiter, ftol=1e-4, ctol=1e-5,
+                postoptimize=false,
             )
             r = optimize(model, alg, [min_total_volume]; options=options)
 
